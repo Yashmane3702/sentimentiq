@@ -1,0 +1,19 @@
+import pickle
+
+# Run this ONCE locally, then re-upload the new .pkl files
+with open("tf_vectorizer.pkl", "rb") as f:
+    vec = pickle.load(f)
+with open("logis_model_sentiment.pkl", "rb") as f:
+    model = pickle.load(f)
+with open("columns.pkl", "rb") as f:
+    cols = pickle.load(f)
+
+# Re-save with protocol=2
+with open("tf_vectorizer.pkl", "wb") as f:
+    pickle.dump(vec, f, protocol=2)
+with open("logis_model_sentiment.pkl", "wb") as f:
+    pickle.dump(model, f, protocol=2)
+with open("columns.pkl", "wb") as f:
+    pickle.dump(cols, f, protocol=2)
+
+print("Done! Re-upload these 3 files to GitHub.")
